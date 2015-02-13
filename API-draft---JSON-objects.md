@@ -1,4 +1,4 @@
-The "kitchen sink" of JSON data can be found **here**.  
+The "kitchen sink" of JSON data can be found **[here](https://github.com/cvut/fittable/wiki/API-draft---JSON-kitchen-sink)**.  
 Individual parts of data are explained below.
 
 Json data are divided to tree primary objects. These objects can be used as children of previous object. The objects are: **week, event, detail**. 
