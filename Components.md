@@ -2,8 +2,38 @@ Components hierarchy and props interactions.
 
 _Note: This document is primarily for refactoring purposes, see #44. It will likely be outdated in a few weeks._
 
-## Shared properties
+## Shared props
 
+### Internal Callbacks
+
+This tracks some callback properties and how they are passed into deeper components. If component just passes the callback to its children, it is marked with `→`. Of course, the deeper this rabbit hole goes, the bigger the need for refactoring.
+
+This should help us indentify what actions should be exposed for one-way dataflow.
+
+* onWeekChange: Fittable.handleChangeViewDate
+  - Controls _changes behaviour based on viewport size_
+    + WeekNav(onPrevClick, onNextClick)
+* onDateChange: Fittable.handleChangeViewDate 
+  - Controls _why is this prop duplicated?_
+  - Timetable → Day → EventBox → EventDetail
+* onSettingsPanelChange: Fittable.handleChangeSettingsPanel
+  - Controls → FunctionsBar(onPanelToggle)
+* onSelDayChange: Fittable.handleChangeSelectedDay
+  - Controls _changes behaviour based on viewport size_
+    + WeekNav(onPrevClick, onNextClick)
+* onFilterChange: Fittable.handleChangeFilter
+  - FunctionsSidebar → FunctionFilter
+* onSettingChange: Fittable.handleChangeSetting
+  - FunctionsSidebar → FunctionSettings
+* onRefreshNeed: Fittable.handleRefreshNeed
+  - FunctionsSidebar → FunctionSettings(onLanguageChange)
+* onViewChange: Fittable.handleChangeView
+  - FunctionsSidebar → FunctionSearch
+  - Timetable → Day → EventBox → EventDetail
+* onSearch: Fittable.search
+  - FunctionsSidebar → FunctionSearch
+* onDetailShow: Timetable.showDetailOn
+  - Day → EventBox(onClick) → EventDetail(showDetailOn)
 ## Components
 
 * [Fittable](#fittable)
