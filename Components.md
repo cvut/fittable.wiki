@@ -304,3 +304,89 @@ onDateChange: PropTypes.func,
 linkNames: PropTypes.object,
 data: PropTypes.object,
 ```
+
+### FunctionsSidebar
+
+Props:
+
+```js
+opened: PropTypes.oneOf(['settings', 'search', 'filter']),
+onSettingsChange: PropTypes.func,
+onRefreshNeed: PropTypes.func,
+options: PropTypes.shape(optionsType),
+onSearch: PropTypes.func,
+searchResults: PropTypes.array, // FIXME: shared type
+onViewChange: PropTypes.func,
+displayFilter: PropTypes.objectOf(PropTypes.bool), // FIXME: shared type
+onFilterChange: PropTypes.func,
+```
+
+Children:
+
+* [FunctionSettings](#functionsettings)
+  - _onSettingsChange_
+  - _onLanguageChange_
+  - options
+* [FunctionSearch](#functionsearch)
+  - _onSearch_
+  - searchResults
+  - _onViewChange_
+* [FunctionFilter](#functionfilter)
+  - displayFilter
+  - _onFilterChange_
+
+### FunctionSettings
+
+Props:
+
+```js
+onSettingChange: PropTypes.func,
+onLanguageChange: PropTypes.func,
+options: PropTypes.shape({
+  layout: PropTypes.oneOf(['horizontal', 'vertical']),
+  colors: PropTypes.bool,
+  days7: PropTypes.bool,
+  facultygrid: PropTypes.bool,
+}),
+```
+
+### FunctionSearch
+
+Props:
+
+```js
+onSearch: PropTypes.func,
+onViewChange: PropTypes.func,
+searchResults: PropTypes.arrayOf(PropTypes.shape({
+  id: PropTypes.number,
+  type: PropTypes.string,
+  title: PropTypes.string,
+})),
+```
+
+### FunctionFilter
+
+Props:
+
+```js
+displayFilter: PropTypes.objectOf(PropTypes.bool),
+onFilterChange: PropTypes.func,
+```
+
+### Error
+
+Props:
+
+```js
+type: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+shown: PropTypes.bool,
+muted: PropTypes.bool,
+```
+
+### Spinner
+
+Props:
+
+```js
+show: PropTypes.bool,
+```
