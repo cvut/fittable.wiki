@@ -92,15 +92,13 @@ Children:
 Props:
 
 ```js
-{
-  onWeekChange: PropTypes.func.isRequired,
-  onSelDayChange: PropTypes.func.isRequired,
-  onSettingsPanelChange: PropTypes.func.isRequired,
-  viewDate: momentPropType,
-  days7: PropTypes.bool,
-  selectedDay: PropTypes.number,
-  semester: PropTypes.string,
-}
+onWeekChange: PropTypes.func.isRequired,
+onSelDayChange: PropTypes.func.isRequired,
+onSettingsPanelChange: PropTypes.func.isRequired,
+viewDate: momentPropType,
+days7: PropTypes.bool,
+selectedDay: PropTypes.number,
+semester: PropTypes.string,
 ```
 
 Children:
@@ -121,3 +119,168 @@ Children:
   - viewDate
   - _onDateChange_
   - semester
+
+### ViewDate
+
+Props:
+
+```js
+viewDate: momentPropType,
+selectedDay: PropTypes.number,
+days7: PropTypes.bool,
+```
+
+### WeekNav
+
+Props:
+
+```js
+onCalClick: PropTypes.func,
+onPrevClick: PropTypes.func,
+onNextClick: PropTypes.func,
+viewDate: momentPropType,
+selectedDay: PropTypes.number,
+```
+
+### FunctionsBar
+
+Props:
+
+```js
+onPanelToggle: PropTypes.func,
+```
+
+### WeekSwitcher
+
+**extends Toggleable**
+
+Props:
+
+```js
+viewDate: momentPropType,
+onDateChange: PropTypes.func,
+semester: PropTypes.string,
+```
+
+### Timetable
+
+Props:
+
+```js
+grid: gridPropType,
+viewDate: momentPropType,
+layout: PropTypes.string,
+weekEvents: PropTypes.array, // todo: use events array shape instead
+displayFilter: PropTypes.object,
+functionsOpened: PropTypes.string,
+selectedDay: PropTypes.number,
+onViewChange: PropTypes.func,
+linkNames: PropTypes.object,
+colored: PropTypes.bool,
+days7: PropTypes.bool,
+onDateChange: PropTypes.func,
+```
+
+Children:
+
+* [Day](#day)
+  - id
+  - key
+  - dayNum
+  - events
+  - _onDetailShow_
+  - displayFilter
+  - onViewChange
+  - linkNames
+  - active
+  - selected
+  - colored
+  - _onDateChange_
+* [NowIndicator](#nowindicator)
+  - timelineStartHour
+  - timelineStartMins
+  - timelineLength
+  - viewDate
+  - closestEvent
+
+### NowIndicator
+
+Props:
+
+```js
+timelineStartHour: PropTypes.number,
+timelineStartMins: PropTypes.number,
+timelineLength: PropTypes.number,
+viewDate: momentPropType,
+closestEvent: eventPropType,
+```
+
+### Day
+
+Props:
+
+```js
+id: PropTypes.number.isRequired,
+dayNum: PropTypes.number.isRequired,
+events: PropTypes.array, // FIXME: validate events' shape
+showDetailOn: PropTypes.number,
+colored: PropTypes.bool,
+linkNames: PropTypes.object, // FIXME: validate shape
+onDetailShow: PropTypes.func,
+onViewChange: PropTypes.func,
+onDateChange: PropTypes.func,
+active: PropTypes.bool,
+selected: PropTypes.bool,
+```
+
+Children:
+
+* [EventBox](#eventbox)
+  - key
+  - data
+  - detailShown
+  - _onClick_
+  - openFromBottom
+  - colored
+  - _onViewChange_
+  - _onDateChange_
+  - linkNames
+
+### EventBox
+
+Props:
+
+```js
+onViewChange: PropTypes.func.isRequired,
+onClick: PropTypes.func.isRequired,
+onDateChange: PropTypes.func.isRequired,
+linkNames: PropTypes.object,
+colored: PropTypes.bool,
+data: PropTypes.shape({
+  id: PropTypes.number,
+  course: PropTypes.string,
+  appear: PropTypes.string,
+  type: PropTypes.string,
+}),
+```
+
+Children:
+
+* [EventDetail](#eventdetail)
+  - data
+  - _onViewChange_
+  - _onDateChange_
+  - _showDetailOn_
+  - linkNames
+
+### EventDetail
+
+Props:
+
+```js
+onViewChange: PropTypes.func,
+showDetailOn: PropTypes.func,
+onDateChange: PropTypes.func,
+linkNames: PropTypes.object,
+data: PropTypes.object,
+```
