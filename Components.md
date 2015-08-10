@@ -150,6 +150,13 @@ selectedDay: PropTypes.number,
 days7: PropTypes.bool,
 ```
 
+State:
+
+```js
+open: false
+```
+
+
 ### WeekNav
 
 Props:
@@ -199,6 +206,13 @@ linkNames: PropTypes.object,
 colored: PropTypes.bool,
 days7: PropTypes.bool,
 onDateChange: PropTypes.func,
+```
+
+State:
+
+```js
+detailShownOn: -1,
+popupsOpened: 0,
 ```
 
 Children:
