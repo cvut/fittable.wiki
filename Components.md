@@ -2,7 +2,27 @@ Components hierarchy and props interactions.
 
 _Note: This document is primarily for refactoring purposes, see #44. It will likely be outdated in a few weeks._
 
-### Shared properties
+## Shared properties
+
+## Components
+
+* [Fittable](#fittable)
+  - [Controls](#controls)
+    + [ViewDate](#viewdate)
+    + [WeekNav](#weeknav)
+    + [FunctionsBar](#functionsbar)
+    + [WeekSwitcher](#weekswitcher) extends Toggleable
+  - [Timetable](#timetable)
+    + [Day](#day)
+      * [EventBox](#eventbox)
+        - [EventDetail](#eventdetail)
+    + [NowIndicator](#nowindicator)
+  - [FunctionsSidebar](#functionssidebar)
+    + [FunctionSettings](#functionsettings)
+    + [FunctionSearch](#functionsearch)
+    + [FunctionFilter](#functionfilter)
+  - [Spinner](#spinner)
+  - [Error](#error)
 
 ### Fittable
 
