@@ -34,6 +34,7 @@ This should help us indentify what actions should be exposed for one-way dataflo
   - FunctionsSidebar → FunctionSearch
 * onDetailShow: Timetable.showDetailOn
   - Day → EventBox(onClick) → EventDetail(showDetailOn)
+
 ## Components
 
 * [Fittable](#fittable)
