@@ -29,12 +29,12 @@ User preferences:
 Displayed dates:
 
 * viewDate (current week which is displayed)
-* prevViewDate (TODO: explain?)
+* prevViewDate (for determining if we moved the view forward or backwards)
 * selectedDay (day to be displayed in mobile view)
 
 Events data:
 
-* weekEvents (?)
+* weekEvents (array of events from actually displayed week)
 * exceptions
 * grid
 
@@ -47,7 +47,7 @@ Function sidebars
 Misc
 
 * waiting
-* linkNames (?)
+* linkNames (array of translations id -> fullname for objects like teachers or courses)
 * error
 * errorType
 * mutedError
@@ -55,7 +55,7 @@ Misc
 ### Goals
 
 * One canonical source of truth for derived data
-  - i.e. viewDate can be (possibly?) calculated from selectedDay
+  - i.e. viewDate can be calculated from selectedDay (more better we should introduce dateRange variable, keep in mind the month view)
   - events data should not be handled outside of components
   - use [reselect](https://github.com/faassen/reselect) for memoization and other nice properties
 * Avoid static properties in state
